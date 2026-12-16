@@ -18,7 +18,7 @@
   header h1 { margin: 0; font-size: 18px; letter-spacing: .02em; }
   header p { margin: 2px 0 0; font-size: 12.5px; opacity: .85; }
   header { position: relative; padding-right: 92px; }
-  /* 右上のメニュー（ご家族の追加など、たまにしか使わないもの） */
+  /* 右上のメニュー（最新の情報にする・ログアウト） */
   #menuBtn { position: absolute; right: 12px; top: calc(14px + env(safe-area-inset-top)); border: 1.5px solid rgba(255,255,255,.6); background: none; color: #fff; font: inherit; font-size: 13px; font-weight: 700; border-radius: 99px; padding: 4px 12px; cursor: pointer; }
   #menuBg { position: fixed; inset: 0; background: rgba(0,0,0,.3); z-index: 10; }
   #menuBox { position: fixed; right: 12px; top: calc(52px + env(safe-area-inset-top)); width: 240px; background: #fff; border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.18); z-index: 11; overflow: hidden; }
@@ -36,15 +36,53 @@
   .resv.first { border-color: var(--main); background: #fff; box-shadow: 0 0 0 3px var(--weak); }
   .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 99px; background: var(--main); color: #fff; margin-left: 6px; vertical-align: 2px; }
   .none { color: var(--sub); font-size: 14px; background: var(--bg); border-radius: 10px; padding: 10px 12px; }
-  .tk { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
-  .tk .n { font-weight: 700; }
-  .tk .r { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; }
-  .tk .big { font-size: 22px; font-weight: 800; color: var(--main-d); } .tk .big small { font-size: 13px; font-weight: 600; color: var(--sub); }
-  .tk .ex { font-size: 12.5px; color: var(--sub); }
+  /* 予約と回数券を、色のついた別々の枠に分ける */
+  .i { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.2em; margin-right: 6px; flex: none; }
+  #menuBtn .i, #menuBox .i { width: 1.1em; height: 1.1em; }
+  .sec h2.st .i { width: 20px; height: 20px; margin: 0; vertical-align: 0; }
+  .ok .ic .i { width: 52px; height: 52px; margin: 0; stroke: var(--main); }
+  .opt i .i { width: 13px; height: 13px; margin: 0; stroke-width: 3.2; vertical-align: 0; }
+  .sec { border-radius: 16px; padding: 12px 12px 4px; margin: 14px 0 0; }
+  .sec h2.st { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; letter-spacing: .02em; margin: 0 0 10px 2px; }
+  .sec h2.st::before { content: ''; width: 5px; height: 18px; border-radius: 3px; background: currentColor; }
+  .sec.rs { background: #eaf4f1; border: 1px solid #cfe6e0; } .sec.rs h2.st { color: var(--main-d); }
+  .sec.rs .resv, .sec.rs .resv.first { background: #fff; }
+  .sec.rs .resv { padding: 10px 10px; } .sec.rs .resv .d { font-size: 15.5px; }
+  .sec.rs .btn.book { margin-bottom: 12px; }
+  .sec.ts { background: #f6efdf; border: 1px solid #eadfc4; } .sec.ts h2.st { color: #8a5a12; }
+  .sec.ts .none { background: #fffdf8; }
+  .sec.ts .cut::before, .sec.ts .cut::after { background: #f6efdf; }
+  /* 回数券・フリーパスのカード（チケットの形：左右の切り欠きと点線の切り取り線） */
+  .tk { position: relative; border-radius: 18px; margin-bottom: 14px; overflow: hidden; box-shadow: 0 6px 16px rgba(7,94,84,.16); background: #fffdf8; }
+  .tk .top { background: linear-gradient(135deg, #0e7c70 0%, #075e54 100%); color: #fff; padding: 14px 18px 16px; position: relative; }
+  .tk.pass .top { background: linear-gradient(135deg, #c28a2c 0%, #8a5a12 100%); }
+  .tk.pass.wait .top { background: linear-gradient(135deg, #8a9a96 0%, #5f6e6a 100%); }
+  .tk:not(.pass) .top { padding-right: 96px; }
+  .tk .kind { font-size: 10.5px; font-weight: 800; letter-spacing: .18em; opacity: .8; }
+  .tk .n { font-size: 17px; font-weight: 800; margin-top: 2px; }
+  .tk .cnt { position: absolute; right: 16px; top: 12px; text-align: right; line-height: 1; }
+  .tk .cnt b { font-size: 36px; font-weight: 800; } .tk .cnt small { font-size: 12px; font-weight: 700; margin-left: 2px; }
+  .tk .cnt em { display: block; font-style: normal; font-size: 10.5px; opacity: .8; margin-top: 3px; }
+  .tk .cut { height: 0; border-top: 2px dashed #d9d2c0; margin: 0 14px; position: relative; }
+  .tk .cut::before, .tk .cut::after { content: ''; position: absolute; top: -11px; width: 20px; height: 20px; border-radius: 50%; background: #fff; }
+  .tk .cut::before { left: -24px; } .tk .cut::after { right: -24px; }
+  .tk .body { padding: 14px 16px 14px; }
+  .tk .ex { font-size: 12.5px; color: var(--sub); text-align: center; margin-top: 12px; }
   .tk .ex.soon { color: var(--warn); font-weight: 700; }
-  .dots { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
-  .dots i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--main); }
-  .dots i.used { background: var(--main); opacity: .25; border-color: transparent; }
+  .tk .free { text-align: center; font-size: 26px; font-weight: 800; color: #8a5a12; letter-spacing: .04em; margin: 2px 0 2px; }
+  .tk .free.wait { color: var(--sub); }
+  .tk .free small { display: block; font-size: 12.5px; font-weight: 600; color: var(--sub); letter-spacing: 0; margin-top: 2px; }
+  /* スタンプ欄：使った日は印と日付、これから使うところは点線の枠と番号 */
+  .stamps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .stamps .s { aspect-ratio: 1; border-radius: 50%; border: 2px dashed #cfc7b3; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #b5ad98; font-size: 13px; font-weight: 700; }
+  .stamps .s.u { border: 2px solid #c8412b; color: #c8412b; background: #fff5f2; transform: rotate(-8deg); box-shadow: inset 0 0 0 2px #fff5f2, inset 0 0 0 3px #c8412b55; }
+  .stamps .s.u i { font-style: normal; font-size: 15px; font-weight: 800; line-height: 1; }
+  .stamps .s.u span { font-size: 10.5px; font-weight: 800; margin-top: 2px; letter-spacing: -.02em; }
+  .stamps .s.next { border-color: var(--main); color: var(--main); border-style: solid; }
+  .uselist { margin-top: 10px; font-size: 12px; color: var(--sub); line-height: 1.7; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .chips span { background: #f6efe0; color: #8a5a12; font-size: 12px; font-weight: 700; border-radius: 99px; padding: 2px 9px; }
+  .chips + .ttl, .ttl { font-size: 11.5px; font-weight: 700; color: var(--sub); margin-top: 12px; }
   .btn { display: block; width: 100%; border: 0; border-radius: 12px; padding: 13px; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; background: var(--main); color: #fff; }
   .btn.ghost { background: #fff; color: var(--main-d); border: 1.5px solid var(--main); }
   .btn.link { background: none; color: var(--sub); font-weight: 600; font-size: 13px; padding: 8px; }
@@ -97,17 +135,26 @@
 </style>
 </head>
 <body>
-<header><h1>リカバリー整骨院 マイページ</h1><p>次回のご予約・回数券・フリーパスの確認と、ご予約ができます</p><button id="menuBtn" hidden>☰ メニュー</button></header>
+<header><h1>リカバリー整骨院 マイページ</h1><p>次回のご予約・回数券・フリーパスの確認と、ご予約ができます</p><button id="menuBtn" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>メニュー</button></header>
 <div id="menuBg" hidden></div>
 <div id="menuBox" hidden>
-  <button id="mAdd">＋ ご家族を追加する</button>
-  <button id="mReload">↻ 最新の情報にする</button>
+  <button id="mReload"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>最新の情報にする</button>
   <button id="mLogout">ログアウト</button>
   <button id="mClose" style="color:var(--sub)">閉じる</button>
 </div>
 <main id="app"><div class="center"><div class="spin"></div>読み込み中…</div></main>
 <script>
 // ===== 設定（LINE Developers・Apps Script の準備ができたら入れる） =====
+// 画面で使う線のアイコン（絵文字は使わない）
+const ICON = {
+  menu: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
+  refresh: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>',
+  cal: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+  ticket: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v3a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-3a3 3 0 0 1 0-6V6a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>',
+  scan: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>',
+  check: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+  ok: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>'
+};
 const LIFF_ID = '2012229640-tcu2YFsh';   // LIFF アプリのID（例：2001234567-AbCdEfGh）
 const API_URL = 'https://script.google.com/macros/s/AKfycbwfmdjExwgXjaAWHggFsubUZ9Ua3rvell-RXybxHxgRIIdeaew_pPzHLziY6EQA53tq3g/exec';   // 窓口（Apps Script のウェブアプリ）の URL（…/exec）
 
@@ -150,7 +197,6 @@ function openMenu(on) { document.getElementById('menuBg').hidden = !on; document
 document.getElementById('menuBtn').onclick = () => openMenu(true);
 document.getElementById('menuBg').onclick = () => openMenu(false);
 document.getElementById('mClose').onclick = () => openMenu(false);
-document.getElementById('mAdd').onclick = () => { openMenu(false); alert('ご家族の追加は、受付でお渡しする「マイページ登録用QRコード」を、この端末で読み取ってください。\n（ログインしたまま読み取ると、このマイページに追加されます）'); };
 document.getElementById('mReload').onclick = () => location.reload();
 document.getElementById('mLogout').onclick = async () => {
   openMenu(false);
@@ -159,23 +205,46 @@ document.getElementById('mLogout').onclick = async () => {
   setToken(''); state = { patients: [] }; renderLogin();
 };
 
+// ===== 回数券・フリーパスのカード =====
+function md(ymd) { const m = String(ymd).split('-'); return m.length === 3 ? (+m[1]) + '/' + (+m[2]) : ''; } // 2026-12-03 → 12/3
+function tkCard(t) {
+  const soon = t.expires && daysTo(t.expires) <= 14;
+  const ex = t.expires ? '有効期限 ' + jd(t.expires) + (soon ? '（あと' + Math.max(0, daysTo(t.expires)) + '日）' : '') : '有効期限なし';
+  const used = t.used || [];
+  const exHtml = '<div class="ex' + (soon ? ' soon' : '') + '">' + ex + '</div>';
+  if (t.type === 'フリーパス') {
+    const wait = t.starts && t.starts > ymdLocal(new Date()); // 期間が決まったパスで、まだ始まっていない
+    const recent = used.slice(-12).reverse();
+    const hist = recent.length ? '<div class="ttl">ご利用した日（' + used.length + '回）</div><div class="chips">' + recent.map(d => '<span>' + md(d) + '</span>').join('') + '</div>' : '';
+    return '<div class="tk pass' + (wait ? ' wait' : '') + '"><div class="top"><div class="kind">FREE PASS</div><div class="n">' + esc(t.name) + '</div></div><div class="cut"></div>' +
+      '<div class="body"><div class="free' + (wait ? ' wait' : '') + '">' + (wait ? '開始前' : 'ご利用中') + (wait ? '<small>' + jd(t.starts) + 'から使えます</small>' : '') + '</div>' + hist + exHtml + '</div></div>';
+  }
+  const doneN = t.total ? t.total - t.remain : used.length;
+  let body;
+  if (t.total && t.total <= 20) {
+    // 使った分は「印＋日付」、次に使うところは実線の枠。日付が残っていない古い分は「済」だけ
+    body = '<div class="stamps">' + Array.from({ length: t.total }, (_, k) => {
+      if (k < doneN) { const d = used[k]; return '<div class="s u"><i>済</i>' + (d ? '<span>' + md(d) + '</span>' : '') + '</div>'; }
+      return '<div class="s' + (k === doneN ? ' next' : '') + '">' + (k + 1) + '</div>';
+    }).join('') + '</div>';
+  } else {
+    body = used.length ? '<div class="ttl" style="margin-top:0">ご利用した日</div><div class="chips">' + used.slice(-12).reverse().map(d => '<span>' + md(d) + '</span>').join('') + '</div>' : '';
+  }
+  return '<div class="tk"><div class="top"><div class="kind">TICKET</div><div class="n">' + esc(t.name) + '</div>' +
+    '<div class="cnt"><b>' + t.remain + '</b><small>回</small><em>残り' + (t.total ? '／全' + t.total + '回' : '') + '</em></div></div><div class="cut"></div>' +
+    '<div class="body">' + body + exHtml + '</div></div>';
+}
+
 function render() {
   if (!state.patients.length) return renderEmpty();
   showMenuBtn(true);
   app.innerHTML = '<div id="arrBox"></div>' + state.patients.map(p => {
     const next = p.next.length ? p.next.map((r, i) => '<div class="resv' + (i === 0 ? ' first' : '') + '">' + (r.canCancel ? '<button class="cx" data-cx="' + esc(r.id) + '" data-pid="' + esc(p.id) + '" data-when="' + esc(jd(r.date) + ' ' + r.start) + '">キャンセル</button>' : '') + '<div class="d">' + jd(r.date) + ' ' + esc(r.start) + '〜' + (i === 0 && daysTo(r.date) <= 1 ? '<span class="tag">' + (daysTo(r.date) === 0 ? '今日' : '明日') + '</span>' : '') + '</div><div class="m">' + esc(r.menus.join('・')) + '</div></div>').join('')
       : '<div class="none">次回のご予約はありません</div>';
-    const tks = p.tickets.length ? p.tickets.map(t => {
-      const soon = t.expires && daysTo(t.expires) <= 14;
-      const ex = t.expires ? '有効期限 ' + jd(t.expires) + (soon ? '（あと' + Math.max(0, daysTo(t.expires)) + '日）' : '') : '有効期限なし';
-      const wait = t.starts && t.starts > ymdLocal(new Date()); // 期間が決まったパスで、まだ始まっていない
-      if (t.type === 'フリーパス') return '<div class="tk"><div class="n">' + esc(t.name) + '</div><div class="r"><span class="big' + (wait ? ' wait' : '') + '">' + (wait ? '開始前' : 'ご利用中') + '</span><span class="ex">' + (wait ? jd(t.starts) + 'から使えます' : '') + '</span><span class="ex' + (soon ? ' soon' : '') + '">' + ex + '</span></div></div>';
-      const dots = t.total && t.total <= 20 ? '<div class="dots">' + Array.from({ length: t.total }, (_, k) => '<i class="' + (k < t.total - t.remain ? 'used' : '') + '"></i>').join('') + '</div>' : '';
-      return '<div class="tk"><div class="n">' + esc(t.name) + '</div><div class="r"><span class="big">残り ' + t.remain + '<small> 回' + (t.total ? '（全' + t.total + '回）' : '') + '</small></span><span class="ex' + (soon ? ' soon' : '') + '">' + ex + '</span></div>' + dots + '</div>';
-    }).join('') : '<div class="none">ご利用中の回数券・フリーパスはありません</div>';
+    const tks = p.tickets.length ? p.tickets.map(tkCard).join('') : '<div class="none">ご利用中の回数券・フリーパスはありません</div>';
     const book = p.book && p.book.ok ? '<button class="btn book" data-book="' + esc(p.id) + '">＋ 次回のご予約をとる</button>' : '<p class="note" style="margin:8px 0 0">' + esc((p.book && p.book.reason) || '次回のご予約は、受付またはお電話でお願いします') + '</p>';
-    return '<div class="card"><div class="who"><b>' + esc(p.name) + ' 様</b><span>' + esc(p.clinic) + '</span></div><h2>次回のご予約</h2>' + next + book + '<h2>回数券・フリーパス</h2>' + tks +
-      '<button class="btn link" data-un="' + esc(p.id) + '">この方の表示をやめる</button></div>';
+    return '<div class="card"><div class="who"><b>' + esc(p.name) + ' 様</b><span>' + esc(p.clinic) + '</span></div><div class="sec rs"><h2 class="st">' + ICON.cal + '次回のご予約</h2>' + next + book + '</div><div class="sec ts"><h2 class="st">' + ICON.ticket + '回数券・フリーパス</h2>' + tks + '</div>' +
+      '</div>';
   }).join('') +
     '<p class="upd">' + (state.patients.some(p => p.next.some(r => r.canCancel)) ? '当日のキャンセル・ご予約の変更は、お電話でご連絡ください' : 'ご予約の変更・キャンセルは、お電話でご連絡ください') + '</p>';
   drawArrive();
@@ -184,11 +253,6 @@ function render() {
     if (!confirm(b.dataset.when + ' のご予約をキャンセルしますか？')) return;
     b.disabled = true; b.textContent = 'キャンセル中…';
     try { state = await call('cancel', { patientId: b.dataset.pid, reservationId: b.dataset.cx }); render(); alert('キャンセルしました'); } catch (e) { alert(e.message); b.disabled = false; b.textContent = 'キャンセル'; }
-  });
-  app.querySelectorAll('[data-un]').forEach(b => b.onclick = async () => {
-    if (!confirm('この方の表示をやめますか？（もう一度見るときは、受付で新しい登録用QRコードをお受け取りください）')) return;
-    b.disabled = true;
-    try { state = await call('unlink', { patientId: b.dataset.un }); render(); } catch (e) { alert(e.message); b.disabled = false; }
   });
 }
 
@@ -206,13 +270,13 @@ function drawArrive() {
     list.push({ name: p.name, clinic: p.clinic, start: r.start, at: r.at, st: st, from: s - early });
   }));
   if (!list.length) { box.innerHTML = ''; return; }
-  const txt = x => x.st === 'done' ? '<b style="color:var(--main-d)">✓ ' + (x.at ? esc(x.at) + ' に' : '') + '受付しました</b>'
+  const txt = x => x.st === 'done' ? '<b style="color:var(--main-d)">' + ICON.check + '' + (x.at ? esc(x.at) + ' に' : '') + '受付しました</b>'
     : x.st === 'held' ? '<span class="note">来院されたら、受付でお声がけください</span>'
     : x.st === 'early' ? '<span class="note">' + (isNaN(x.from) ? 'ご予約の' + early + '分前' : m2hm(Math.max(0, x.from))) + 'から受付できます</span>'
     : x.st === 'late' ? '<span class="note" style="color:var(--warn)">ご予約の時間を過ぎています。受付でお声がけください</span>' : '';
   const can = list.some(x => x.st === 'ok');
   const html = '<div class="card arr">' + list.map(x => '<div class="ci' + (x.st === 'done' ? ' done' : '') + '"><div class="d">本日 ' + esc(x.start) + ' のご予約があります</div><div class="m">' + esc(x.name) + ' 様　' + esc(x.clinic) + '</div>' + (txt(x) ? '<div style="margin-top:6px">' + txt(x) + '</div>' : '') + '</div>').join('') +
-    (can ? '<p style="margin:4px 0 10px">受付に置いてあるQRコードを読み取って、受付をしてください。</p><button class="btn" id="scanBtn">📷 QRコードを読み取る</button><div class="msg" id="scanMsg"></div>' : '') + '</div>';
+    (can ? '<p style="margin:4px 0 10px">受付に置いてあるQRコードを読み取って、受付をしてください。</p><button class="btn" id="scanBtn">' + ICON.scan + 'QRコードを読み取る</button><div class="msg" id="scanMsg"></div>' : '') + '</div>';
   if (box.dataset.h === html) return; // 変わっていなければ描き直さない
   box.dataset.h = html; box.innerHTML = html;
   if (can) $('scanBtn').onclick = scanQr;
@@ -270,7 +334,7 @@ function renderBook() {
   // ① 保険／自費 → ② 項目（自費のメニューだけ料金を出す）
   const opts = bk.mode ? '<div class="opts">' + I.items.filter(x => x[bk.mode]).map(x => {
     const on = bk.keys.indexOf(x.key) >= 0, pr = x[bk.mode].price;
-    return '<button class="opt' + (on ? ' on' : '') + '" data-k="' + esc(x.key) + '"><i>' + (on ? '✓' : '') + '</i><span class="t"><b>' + esc(x.label) + '</b>' + (x.note ? '<small>' + esc(x.note) + '</small>' : '') + '</span>' + (pr != null ? '<span class="pr">' + yen(pr) + '</span>' : '') + '</button>';
+    return '<button class="opt' + (on ? ' on' : '') + '" data-k="' + esc(x.key) + '"><i>' + (on ? ICON.check : '') + '</i><span class="t"><b>' + esc(x.label) + '</b>' + (x.note ? '<small>' + esc(x.note) + '</small>' : '') + '</span>' + (pr != null ? '<span class="pr">' + yen(pr) + '</span>' : '') + '</button>';
   }).join('') + '</div>' + (bk.mode === 'ins' ? '<p class="note" style="margin:8px 0 0">※ 保険の料金は、負担割合や通院の回数によって変わります。自費の料金は保険の分とは別です。</p>' : '') : '';
   const menus = bk.change
     ? '<div class="modes">' + MODES.map(m => '<button class="mode' + (bk.mode === m[0] ? ' on' : '') + '" data-mode="' + m[0] + '"><b>' + m[1] + '</b><small>' + m[2] + '</small></button>').join('') + '</div>' + opts + (I.prev ? '<button class="btn link" id="mBack">前回と同じにもどす</button>' : '')
@@ -314,7 +378,7 @@ function renderBook() {
     try {
       const r = await call('book', { patientId: bk.pid, date: bk.date, time: bk.time, choice: { mode: bk.mode, keys: bk.keys } });
       state = r.page;
-      app.innerHTML = '<div class="card ok"><div class="ic">✅</div><b>ご予約を受け付けました</b><div class="sum"><b>' + jd(r.booked.date) + ' ' + esc(r.booked.time) + '〜</b><div>' + esc(r.booked.menus.join('・')) + '</div></div><p class="note">ご来院をお待ちしております。</p><button class="btn" id="bDone">マイページにもどる</button></div>';
+      app.innerHTML = '<div class="card ok"><div class="ic">' + ICON.ok + '</div><b>ご予約を受け付けました</b><div class="sum"><b>' + jd(r.booked.date) + ' ' + esc(r.booked.time) + '〜</b><div>' + esc(r.booked.menus.join('・')) + '</div></div><p class="note">ご来院をお待ちしております。</p><button class="btn" id="bDone">マイページにもどる</button></div>';
       bk = null;
       document.getElementById('bDone').onclick = render;
     } catch (e) {
@@ -339,13 +403,13 @@ async function loadTimes() {
 /** ログインしているのに、つながった方がいない */
 function renderEmpty() {
   showMenuBtn(true);
-  app.innerHTML = '<div class="card"><b>表示する方がいません</b><p class="note">受付でお渡しする「マイページ登録用QRコード」を、この端末で読み取ってください。読み取ると、その方の予約や回数券が見られます。</p></div>';
+  app.innerHTML = '<div class="card"><b>表示する方がいません</b><p class="note">お手数ですが、受付でお声がけください。</p></div>';
 }
 
 // ===== ログイン =====
 function renderLogin(note) {
   showMenuBtn(false);
-  app.innerHTML = '<div class="card"><b>ログイン</b>' + (pend && pend.reg ? '<p class="note">ログインすると、QRコードの方をこのマイページに追加します。</p>' : pend && pend.in ? '<p class="note">ログインすると、来院の受付をします。</p>' : '') +
+  app.innerHTML = '<div class="card"><b>ログイン</b>' + (pend && pend.in ? '<p class="note">ログインすると、来院の受付をします。</p>' : '') +
     (note ? '<p class="note" style="color:var(--warn);font-weight:700">' + esc(note) + '</p>' : '') +
     '<label>メールアドレス</label><input id="fMail" type="email" autocomplete="username" inputmode="email">' +
     '<label>パスワード</label><input id="fPw" type="password" autocomplete="current-password">' +
@@ -361,7 +425,7 @@ function renderLogin(note) {
 }
 /** ログインできたら：QRから来ていれば、その続き */
 function afterLogin() {
-  if (pend && pend.reg) return addByQr();
+  if (pend && pend.reg) return alreadyIn();
   if (pend && pend.in) return checkin();
   render();
 }
@@ -381,7 +445,7 @@ async function regEntry() {
     '<label>パスワード（8文字以上）</label><input id="fPw" type="password" autocomplete="new-password">' +
     '<label>パスワード（確認のため、もう一度）</label><input id="fPw2" type="password" autocomplete="new-password">' +
     '<div class="msg" id="fMsg"></div><div style="margin-top:14px"><button class="btn" id="fGo">確認コードを送る</button></div>' +
-    '<button class="lnk" id="fHave">すでに登録済みの方（ご家族を追加する方）はこちら</button>' +
+    '<button class="lnk" id="fHave">すでに登録済みの方はこちら</button>' +
     '<p class="note" style="margin-top:12px">※ 入れたメールアドレスに、6けたの確認コードが届きます。seikotsuin@recovery-fuk.co.jp からのメールを受け取れるようにしておいてください。</p></div>';
   $('fHave').onclick = () => renderLogin();
   $('fGo').onclick = () => busy($('fGo'), '送っています…', async () => {
@@ -402,15 +466,13 @@ function renderMailCode(email, label, done) {
     '<p class="note" style="margin-top:12px">※ 届かないときは、迷惑メールのフォルダもご確認ください。それでも届かないときは、はじめからやり直すか、受付でお声がけください。</p></div>';
   $('fGo').onclick = () => busy($('fGo'), '確認中…', () => done($('fCode').value.trim()));
 }
-/** ログインしたまま登録用QRを読んだ：ご家族として追加 */
-async function addByQr() {
-  showMenuBtn(false); loading();
-  let info;
-  try { info = await call('reg_info', { code: pend.reg }); } catch (e) { pend = null; alert(e.message); return render(); }
-  app.innerHTML = '<div class="card"><b>マイページに追加しますか？</b><p class="note">読み取ったQRコードの方（' + esc(info.clinic) + '）を、このマイページに追加します。追加すると、この端末でその方の予約や回数券も見られます。</p>' +
-    '<div class="msg" id="fMsg"></div><div style="margin-top:14px"><button class="btn" id="fGo">追加する</button></div><button class="btn link" id="fBack">やめる</button></div>';
+/** ログインしたまま登録用QRを読んだ：1人に1つのアカウントなので、追加はせず案内だけ出す */
+function alreadyIn() {
+  showMenuBtn(false);
+  app.innerHTML = '<div class="card"><b>すでにログインしています</b><p class="note">このマイページは、1人に1つです。読み取ったQRコードの方を登録するには、いまのログインをいったん終えて、その方のメールアドレスで登録してください。</p>' +
+    '<div class="msg" id="fMsg"></div><div style="margin-top:14px"><button class="btn" id="fGo">ログアウトして登録する</button></div><button class="btn link" id="fBack">やめる</button></div>';
   $('fBack').onclick = () => { pend = null; render(); };
-  $('fGo').onclick = () => busy($('fGo'), '追加中…', async () => { state = await call('add', { code: pend.reg }); pend = null; render(); });
+  $('fGo').onclick = () => busy($('fGo'), '処理中…', async () => { try { await call('logout'); } catch (e) { /* すでに切れていてもよい */ } setToken(''); regEntry(); });
 }
 
 // ===== パスワードの再設定 =====
@@ -453,7 +515,7 @@ async function checkin() {
   }
 }
 function renderCheckin(r) {
-  const st = x => x.status === 'done' ? '<b style="color:var(--main-d)">✅ 受付しました' + (x.at ? '（' + esc(x.at) + '）' : '') + '</b>'
+  const st = x => x.status === 'done' ? '<b style="color:var(--main-d)">' + ICON.ok + '受付しました' + (x.at ? '（' + esc(x.at) + '）' : '') + '</b>'
     : x.status === 'ok' ? '<button class="btn" data-ci="' + esc(x.rid) + '">来院しました</button>'
     : x.status === 'early' ? '<span class="note">受付は、ご予約の' + r.early + '分前からできます</span>'
     : '<span class="note" style="color:var(--warn)">ご予約の時間を過ぎています。受付でお声がけください</span>';
@@ -504,7 +566,7 @@ function demoCall(action, extra) {
   const soon = new Date(Date.now() + 600000), pt = n => String(n).padStart(2, '0');
   const page = () => ({ early: 30, patients: [
     { id: 'P1', name: '見本 花子', clinic: '六本松院', book: { ok: true, cancel: '前日まで' }, next: [{ id: 'R0', date: add(0), start: pt(soon.getHours()) + ':' + pt(soon.getMinutes()), end: '23:59', menus: ['継続（3割）'], canCancel: false, arrived: !!demoArrived, at: demoArrived }, { id: 'R1', date: add(1), start: '10:00', end: '10:30', menus: ['継続（3割）', 'TBR矯正'], canCancel: true }, { id: 'R2', date: add(8), start: '18:30', end: '19:00', menus: ['継続（3割）'], canCancel: true }],
-      tickets: [{ name: 'TBR矯正5回券', type: '回数券', remain: 3, total: 5, expires: add(10) }, { name: 'マトリックスフリーパス', type: 'フリーパス', remain: null, total: null, expires: add(40) }, { name: '夏のフリーパス', type: 'フリーパス', remain: null, total: null, starts: add(5), expires: add(35) }] },
+      tickets: [{ name: 'TBR矯正5回券', type: '回数券', remain: 3, total: 5, expires: add(10), used: [add(-21), add(-9)] }, { name: 'マトリックスフリーパス', type: 'フリーパス', remain: null, total: null, expires: add(40), used: [add(-12), add(-8), add(-5), add(-2)] }, { name: '夏のフリーパス', type: 'フリーパス', remain: null, total: null, starts: add(5), expires: add(35) }] },
   ] });
   if (['login', 'reg_finish', 'reset_finish'].indexOf(action) >= 0) return wait({ token: 'demo', page: page() });
   if (action === 'reg_info') return wait({ clinic: '六本松院', expires: add(30) });
@@ -520,7 +582,6 @@ function demoCall(action, extra) {
       { key: 'G:ヘッドスパ', label: 'ヘッドスパ', note: '', ins: { price: 4400 }, self: { price: 4400 } }] });
   if (action === 'book_times') return wait(new Date(extra.date + 'T00:00:00').getDay() === 3 ? { times: [], message: 'この日は空きがありません。ほかの日をお選びください' } : { times: ['9:30', '10:00', '11:30', '15:00', '15:30', '16:00', '18:30', '19:00'], message: '' });
   if (action === 'book') return wait({ booked: { date: extra.date, time: extra.time, menus: extra.choice.keys.map(k => k === 'INS' ? '保険診療（基本施術）' : k === 'HARI' ? '保険鍼灸' : k.replace(/^G:|^M:/, '')) }, page: page() });
-  if (action === 'unlink') return wait({ patients: [] });
   return wait(page()); // me・add・cancel
 }
 start();
